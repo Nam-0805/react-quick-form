@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { movies } from "./constants/movies";
 import { validateSurvey } from "./utils/validation";
+import SurveyCard from "./components/SurveyCard";
 import SurveyForm from "./components/SurveyForm";
 import SurveySummary from "./components/SurveySummary";
 
@@ -45,23 +46,19 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-100 px-4 py-10">
-      <div className="mx-auto max-w-md rounded-lg bg-white p-6 shadow">
-        <h1 className="mb-6 text-2xl font-bold text-gray-900">Movie Survey</h1>
-
-        {isSubmitted ? (
-          <SurveySummary data={formData} onRestart={handleRestart} />
-        ) : (
-          <SurveyForm
-            formData={formData}
-            errors={errors}
-            movies={movies}
-            onChange={handleChange}
-            onSubmit={handleSubmit}
-            onReset={handleReset}
-          />
-        )}
-      </div>
-    </main>
+    <SurveyCard title="Movie Survey">
+      {isSubmitted ? (
+        <SurveySummary data={formData} onRestart={handleRestart} />
+      ) : (
+        <SurveyForm
+          formData={formData}
+          errors={errors}
+          movies={movies}
+          onChange={handleChange}
+          onSubmit={handleSubmit}
+          onReset={handleReset}
+        />
+      )}
+    </SurveyCard>
   );
 }
