@@ -46,21 +46,19 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-100 px-4 py-6">
-      <SurveyCard title="Movie Survey">
-        {isSubmitted ? (
-          <SurveySummary data={formData} onRestart={handleRestart} />
-        ) : (
-          <SurveyForm
-            formData={formData}
-            errors={errors}
-            movies={movies}
-            onChange={handleChange}
-            onSubmit={handleSubmit}
-            onReset={handleReset}
-          />
-        )}
-      </SurveyCard>
-    </main>
+    <SurveyCard title="Movie Survey">
+      {isSubmitted ? (
+        <SurveySummary data={formData} onRestart={handleRestart} />
+      ) : (
+        <SurveyForm
+          formData={formData}
+          errors={errors}
+          movies={movies}
+          onChange={handleChange}
+          onSubmit={handleSubmit}
+          onReset={handleReset}
+        />
+      )}
+    </SurveyCard>
   );
 }
