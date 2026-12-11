@@ -11,7 +11,7 @@ export default function SurveyForm({
   onReset,
 }) {
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6 p-6">
       <TextField
         label="ชื่อ"
         name="name"

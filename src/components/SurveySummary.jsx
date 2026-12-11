@@ -11,7 +11,7 @@ function SummaryItem({ label, value }) {
 
 export default function SurveySummary({ data, onRestart }) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 p-6">
       <h2 className="text-lg font-semibold text-gray-900">
         ขอบคุณที่ทำแบบสำรวจ!
       </h2>
